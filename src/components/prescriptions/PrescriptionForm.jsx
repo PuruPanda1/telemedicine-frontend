@@ -32,11 +32,11 @@ const PrescriptionForm = ({ form, onChange, selectedAppointment, onSuccess }) =>
    * ------------------------------------------------------ */
   const submitPrescription = async () => {
     try {
-      // const token = localStorage.getItem("authToken");
-      // const doctorId = Number(localStorage.getItem("doctorId"));
+      const token = localStorage.getItem("authToken");
+      const doctorId = Number(localStorage.getItem("doctorId"));
 
-      const token = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwdXJhYm1vZGkxOTk1QGdtYWlsLmNvbSIsInJvbGUiOiJET0NUT1IiLCJpYXQiOjE3NjQ2OTM2NzMsImV4cCI6MTc2NDY5NTQ3M30.TkUVqRLtTW0jRCEoBKmC2Y1pMzt2XNGf_GmRZH0-Kow"
-      const doctorId = 1;
+      // const token = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwdXJhYm1vZGkxOTk1QGdtYWlsLmNvbSIsInJvbGUiOiJET0NUT1IiLCJpYXQiOjE3NjQ2OTM2NzMsImV4cCI6MTc2NDY5NTQ3M30.TkUVqRLtTW0jRCEoBKmC2Y1pMzt2XNGf_GmRZH0-Kow"
+      // const doctorId = 1;
 
       if (!token) {
         alert("Missing authentication token!");

@@ -19,9 +19,11 @@ const MedicalRecordsPage = () => {
             setLoading(true);
             setError("");
 
-            const doctorId = 1; // or from localStorage
-            //   const token = localStorage.getItem("authToken");
-            const token = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwdXJhYm1vZGkxOTk1QGdtYWlsLmNvbSIsInJvbGUiOiJET0NUT1IiLCJpYXQiOjE3NjQ2OTY1NjYsImV4cCI6MTc2NDY5ODM2Nn0.BPz0FiyBxhjVO6avutmtcyNfmkzzSGvka_YY-kq5x5o";
+            // const doctorId = 1; // or from localStorage
+            // const token = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwdXJhYm1vZGkxOTk1QGdtYWlsLmNvbSIsInJvbGUiOiJET0NUT1IiLCJpYXQiOjE3NjQ2OTY1NjYsImV4cCI6MTc2NDY5ODM2Nn0.BPz0FiyBxhjVO6avutmtcyNfmkzzSGvka_YY-kq5x5o";
+
+            const token = localStorage.getItem("authToken");
+            const doctorId = localStorage.getItem("doctorId");
 
             const response = await axios.get(
                 `http://localhost:8081/api/records/doctor`,

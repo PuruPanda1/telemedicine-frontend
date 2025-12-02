@@ -10,7 +10,7 @@ const apiClient = axios.create({
 
 // TODO: attach JWT token from auth context or localStorage
 apiClient.interceptors.request.use((config) => {
-  const token = localStorage.getItem("access_token");
+  const token = localStorage.getItem("authToken");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }

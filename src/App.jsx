@@ -1,8 +1,7 @@
-import React from "react";
-import DoctorRoutes from "./routes/DoctorRoutes";
+import UniversalRoutes from "./routes/UniversalRoutes";
 
 function App() {
-  return <DoctorRoutes />;
+  return <UniversalRoutes />;
 }
 
 export default App;
