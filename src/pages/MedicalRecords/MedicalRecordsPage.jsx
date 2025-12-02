@@ -1,190 +1,208 @@
-// import React, { useEffect, useState, useMemo } from "react";
-// import { useLocation } from "react-router-dom";
-// import { getMedicalRecords } from "../../services/medicalRecordService";
-// import LoadingState from "../../components/common/LoadingState";
-// import ErrorState from "../../components/common/ErrorState";
-// import LevelTag from "../../components/common/Tag";
-// import BaseModal from "../../components/common/BaseModal";
-// import { Button } from "@chakra-ui/react";
+import React, { useEffect, useState, useMemo } from "react";
+import { useLocation } from "react-router-dom";
+import LoadingState from "../../components/common/LoadingState";
+import ErrorState from "../../components/common/ErrorState";
+import LevelTag from "../../components/common/Tag";
+import BaseModal from "../../components/common/BaseModal";
+import { Button } from "@chakra-ui/react";
+import axios from "axios";
 
-// const MedicalRecordsPage = () => {
-//   const [records, setRecords] = useState([]);
-//   const [loading, setLoading] = useState(true);
-//   const [error, setError] = useState("");
-//   const [selectedRecord, setSelectedRecord] = useState(null);
-//   const [isDetailOpen, setIsDetailOpen] = useState(false);
+const MedicalRecordsPage = () => {
+    const [records, setRecords] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+    const [selectedRecord, setSelectedRecord] = useState(null);
+    const [isDetailOpen, setIsDetailOpen] = useState(false);
 
-//   const fetchRecords = async () => {
-//     try {
-//       setLoading(true);
-//       setError("");
-//       const data = await getMedicalRecords();
-//       setRecords(data);
-//     } catch (err) {
-//       console.error(err);
-//       setError("Failed to load medical records.");
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
+    const fetchRecords = async () => {
+        try {
+            setLoading(true);
+            setError("");
 
-//   useEffect(() => {
-//     fetchRecords();
-//   }, []);
+            const doctorId = 1; // or from localStorage
+            //   const token = localStorage.getItem("authToken");
+            const token = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwdXJhYm1vZGkxOTk1QGdtYWlsLmNvbSIsInJvbGUiOiJET0NUT1IiLCJpYXQiOjE3NjQ2OTY1NjYsImV4cCI6MTc2NDY5ODM2Nn0.BPz0FiyBxhjVO6avutmtcyNfmkzzSGvka_YY-kq5x5o";
 
-//   const location = useLocation();
+            const response = await axios.get(
+                `http://localhost:8081/api/records/doctor`,
+                {
+                    params: { doctorId },
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                }
+            );
 
-//   const searchQuery = useMemo(() => {
-//     try {
-//       const params = new URLSearchParams(location.search);
-//       return (params.get("search") || "").trim();
-//     } catch {
-//       return "";
-//     }
-//   }, [location.search]);
+            setRecords(response.data);
+        } catch (err) {
+            console.error(err);
+            setError("Failed to load medical records.");
+        } finally {
+            setLoading(false);
+        }
+    };
 
-//   const filteredRecords = useMemo(() => {
-//     if (!searchQuery) return records;
-//     const q = searchQuery.toLowerCase();
-//     return records.filter((rec) => {
-//       return (
-//         (rec.patientName && rec.patientName.toLowerCase().includes(q)) ||
-//         (rec.id && rec.id.toLowerCase().includes(q)) ||
-//         (rec.diagnosis && rec.diagnosis.toLowerCase().includes(q)) ||
-//         (rec.summary && rec.summary.toLowerCase().includes(q)) ||
-//         (rec.medicines && rec.medicines.some((m) => m.name.toLowerCase().includes(q)))
-//       );
-//     });
-//   }, [records, searchQuery]);
+    useEffect(() => {
+        fetchRecords();
+    }, []);
 
-//   // Refresh when new records are created elsewhere in the app
-//   useEffect(() => {
-//     const handler = () => fetchRecords();
-//     window.addEventListener("medical-record-created", handler);
-//     return () => window.removeEventListener("medical-record-created", handler);
-//   }, []);
+    const location = useLocation();
 
-//   const openRecordDetail = (rec) => {
-//     setSelectedRecord(rec);
-//     setIsDetailOpen(true);
-//   };
+    const searchQuery = useMemo(() => {
+        try {
+            const params = new URLSearchParams(location.search);
+            return (params.get("search") || "").trim().toLowerCase();
+        } catch {
+            return "";
+        }
+    }, [location.search]);
 
-//   const closeRecordDetail = () => {
-//     setIsDetailOpen(false);
-//     setSelectedRecord(null);
-//   };
+    const filteredRecords = useMemo(() => {
+        if (!searchQuery) return records;
 
-//   if (loading) return <LoadingState message="Loading records..." />;
-//   if (error) return <ErrorState message={error} onRetry={fetchRecords} />;
+        return records.filter((rec) => {
+            const diagnosisMatch = rec.diagnosis?.toLowerCase().includes(searchQuery);
+            const consultationMatch = rec.consultationId
+                ?.toString()
+                .includes(searchQuery);
+            const medicineMatch = rec.prescription?.items?.some((i) =>
+                i.medicineName.toLowerCase().includes(searchQuery)
+            );
 
-//   return (
-//     <div className="space-y-4">
-//       <p className="text-sm text-slate-600">
-//         Consolidated view of visit history and prescriptions you have created.
-//       </p>
-//       <div className="rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden">
-//         <table className="min-w-full text-xs md:text-sm">
-//           <thead className="bg-slate-50 text-slate-500">
-//             <tr>
-//               <th className="px-4 py-3 text-left font-medium">Record</th>
-//               <th className="px-4 py-3 text-left font-medium">Patient</th>
-//               <th className="px-4 py-3 text-left font-medium">Diagnosis</th>
-//               <th className="px-4 py-3 text-left font-medium">Emergency</th>
-//             </tr>
-//           </thead>
-//           <tbody>
-//             {filteredRecords.map((rec) => (
-//                 <tr
-//                   key={rec.id}
-//                   onClick={() => openRecordDetail(rec)}
-//                   className="border-t border-slate-100 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:shadow-lg transform transition-colors transition-shadow duration-150 ease-out cursor-pointer"
-//                 >
-//                 <td className="px-4 py-3 align-top">
-//                   <p className="font-semibold text-slate-900">{rec.id}</p>
-//                   <p className="text-xs text-slate-500">{rec.date}</p>
-//                 </td>
-//                 <td className="px-4 py-3 align-top">
-//                   <p className="font-medium text-slate-900">{rec.patientName}</p>
-//                 </td>
-//                 <td className="px-4 py-3 align-top">
-//                   <p className="text-xs text-slate-700 line-clamp-2">
-//                     {rec.diagnosis}
-//                   </p>
-//                   <p className="text-[11px] text-slate-500 mt-0.5">
-//                     {rec.summary}
-//                   </p>
-//                   {rec.medicines && rec.medicines.length > 0 && (
-//                     <div className="mt-2 text-xs text-slate-600">
-//                       <p className="font-semibold text-slate-800 mb-1">Prescriptions:</p>
-//                       <ul className="list-disc list-inside">
-//                         {rec.medicines.map((m, i) => (
-//                           <li key={i}>{m.name} — {m.dosage} • {m.frequency} • {m.duration}d</li>
-//                         ))}
-//                       </ul>
-//                     </div>
-//                   )}
-//                 </td>
-//                 <td className="px-4 py-3 align-top">
-//                   <LevelTag level={rec.emergencyLevel} />
-//                 </td>
-//               </tr>
-//             ))}
+            return diagnosisMatch || consultationMatch || medicineMatch;
+        });
+    }, [records, searchQuery]);
 
-//             {/* Record Details Modal */}
-//             <BaseModal
-//               isOpen={isDetailOpen}
-//               onClose={closeRecordDetail}
-//               title={selectedRecord ? `${selectedRecord.patientName} — ${selectedRecord.id}` : "Record Details"}
-//               footer={
-//                 <>
-//                   <Button variant="ghost" size="sm" mr={3} onClick={closeRecordDetail}>Close</Button>
-//                 </>
-//               }
-//             >
-//               {selectedRecord && (
-//                 <div className="space-y-3 text-sm text-slate-700 dark:text-slate-200">
-//                   <p><strong>Appointment:</strong> {selectedRecord.appointmentId}</p>
-//                   <p><strong>Date:</strong> {selectedRecord.date}</p>
-//                   <p><strong>Emergency Level:</strong> <LevelTag level={selectedRecord.emergencyLevel} /></p>
-//                   <div>
-//                     <p className="font-semibold">Diagnosis / Summary</p>
-//                     <p className="text-xs text-slate-600 dark:text-slate-300">{selectedRecord.diagnosis || selectedRecord.summary}</p>
-//                   </div>
-//                   {selectedRecord.medicines && selectedRecord.medicines.length > 0 && (
-//                     <div>
-//                       <p className="font-semibold">Prescriptions</p>
-//                       <ul className="list-disc list-inside text-xs text-slate-600 dark:text-slate-300">
-//                         {selectedRecord.medicines.map((m, i) => (
-//                           <li key={i} className="mb-1">
-//                             <div className="text-slate-900 dark:text-slate-100"><strong>{m.name}</strong> — {m.dosage}</div>
-//                             <div className="text-xs text-slate-500 dark:text-slate-400">{m.frequency} • {m.duration} days • {m.instructions}</div>
-//                           </li>
-//                         ))}
-//                       </ul>
-//                     </div>
-//                   )}
-//                 </div>
-//               )}
-//             </BaseModal>
-//             {filteredRecords.length === 0 && (
-//               <tr>
-//                 <td
-//                   colSpan={4}
-//                   className="px-4 py-6 text-center text-xs text-slate-500"
-//                 >
-//                   {searchQuery ? (
-//                     <>No records match "{searchQuery}".</>
-//                   ) : (
-//                     <>No medical records yet.</>
-//                   )}
-//                 </td>
-//               </tr>
-//             )}
-//           </tbody>
-//         </table>
-//       </div>
-//     </div>
-//   );
-// };
+    const openRecordDetail = (rec) => {
+        setSelectedRecord(rec);
+        setIsDetailOpen(true);
+    };
 
-// export default MedicalRecordsPage;
+    const closeRecordDetail = () => {
+        setSelectedRecord(null);
+        setIsDetailOpen(false);
+    };
+
+    if (loading) return <LoadingState message="Loading records..." />;
+    if (error) return <ErrorState message={error} onRetry={fetchRecords} />;
+
+    return (
+        <div className="space-y-4">
+            <p className="text-sm text-slate-600">
+                Medical records created from your consultations.
+            </p>
+
+            <div className="rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden">
+                <table className="min-w-full text-xs md:text-sm">
+                    <thead className="bg-slate-50 text-slate-500">
+                        <tr>
+                            <th className="px-4 py-3">Record ID</th>
+                            <th className="px-4 py-3">Consultation</th>
+                            <th className="px-4 py-3">Diagnosis</th>
+                            <th className="px-4 py-3">Created</th>
+                        </tr>
+                    </thead>
+
+                    <tbody className="text-center">
+                        {filteredRecords.map((rec) => (
+                            <tr
+                                key={rec.medicalRecordId}
+                                onClick={() => openRecordDetail(rec)}
+                                className="border-t border-slate-100 hover:bg-blue-50 cursor-pointer"
+                            >
+                                <td className="px-4 py-3 font-semibold">
+                                    {rec.medicalRecordId}
+                                </td>
+
+                                <td className="px-4 py-3">
+                                    Consultation #{rec.consultationId}
+                                </td>
+
+                                <td className="px-4 py-3">
+                                    {rec.diagnosis}
+                                    {rec.prescription?.items?.length > 0 && (
+                                        <div className="text-[11px] mt-1 text-slate-500">
+                                            {rec.prescription.items.length} medicine(s)
+                                        </div>
+                                    )}
+                                </td>
+
+                                <td className="px-4 py-3">
+                                    {new Date(rec.createdAt).toLocaleString()}
+                                </td>
+                            </tr>
+                        ))}
+
+                        {filteredRecords.length === 0 && (
+                            <tr>
+                                <td colSpan={4} className="text-center py-6 text-xs text-slate-500">
+                                    {searchQuery
+                                        ? `No records match "${searchQuery}"`
+                                        : "No medical records available."}
+                                </td>
+                            </tr>
+                        )}
+                    </tbody>
+                </table>
+            </div>
+
+            {/* ===== RECORD DETAILS MODAL ===== */}
+            <BaseModal
+                isOpen={isDetailOpen}
+                onClose={closeRecordDetail}
+                title={
+                    selectedRecord
+                        ? `Record #${selectedRecord.medicalRecordId}`
+                        : "Record Details"
+                }
+                footer={
+                    <Button size="sm" variant="ghost" onClick={closeRecordDetail}>
+                        Close
+                    </Button>
+                }
+            >
+                {selectedRecord && (
+                    <div className="space-y-3 text-sm">
+                        <p>
+                            <strong>Consultation:</strong> {selectedRecord.consultationId}
+                        </p>
+
+                        <p>
+                            <strong>Doctor ID:</strong> {selectedRecord.doctorId}
+                        </p>
+
+                        <p>
+                            <strong>Patient ID:</strong> {selectedRecord.patientId}
+                        </p>
+
+                        <p>
+                            <strong>Created:</strong>{" "}
+                            {new Date(selectedRecord.createdAt).toLocaleString()}
+                        </p>
+
+                        <div>
+                            <strong>Diagnosis:</strong>
+                            <p className="text-slate-600">{selectedRecord.diagnosis}</p>
+                        </div>
+
+                        {selectedRecord.prescription?.items?.length > 0 && (
+                            <div>
+                                <strong>Prescriptions</strong>
+                                <ul className="list-disc list-inside text-xs mt-1">
+                                    {selectedRecord.prescription.items.map((item, index) => (
+                                        <li key={index}>
+                                            <strong>{item.medicineName}</strong> — {item.dosage} —{" "}
+                                            {item.frequency} — {item.durationDays} days
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                    </div>
+                )}
+            </BaseModal>
+        </div>
+    );
+};
+
+export default MedicalRecordsPage;
