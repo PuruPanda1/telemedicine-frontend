@@ -110,6 +110,17 @@ const Topbar = ({ pathname }) => {
     navigate(`${target}?search=${encodeURIComponent(q)}`);
   };
 
+  const handleSignOut = () => {
+    localStorage.removeItem("authToken");
+    localStorage.removeItem("role");
+    localStorage.removeItem("doctorId");
+    localStorage.removeItem("patientId");
+    localStorage.removeItem("chakra-ui-color-mode");
+
+    window.location.href = "/login";
+  };
+
+
   useEffect(() => {
     if (location.pathname.startsWith("/doctor/appointments")) {
       const params = new URLSearchParams(location.search);
@@ -166,7 +177,7 @@ const Topbar = ({ pathname }) => {
           <MenuList>
             <MenuItem onClick={() => setProfileOpen(true)}>Profile</MenuItem>
             <MenuItem onClick={() => setAccountOpen(true)}>Account Settings</MenuItem>
-            <MenuItem>Sign Out</MenuItem>
+            <MenuItem onClick={handleSignOut}>Sign Out</MenuItem>
           </MenuList>
         </Menu>
 
