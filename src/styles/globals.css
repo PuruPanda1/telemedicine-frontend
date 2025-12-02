@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles layered on top of Tailwind */
+/* Subtle background to match app design */
+body {
+  background-color: #f8fafc; /* Tailwind bg-slate-50 */
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #d1d5db; /* Tailwind bg-slate-300 */
+  border-radius: 9999px;     /* Tailwind rounded-full */
+}
+::-webkit-scrollbar-track {
+  background-color: transparent; /* Tailwind bg-transparent */
+}
