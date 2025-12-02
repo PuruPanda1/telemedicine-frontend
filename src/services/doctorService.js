@@ -1,43 +1,30 @@
-const STORAGE_KEY = "doctor.profile.v1";
+import axios from "axios";
 
-const defaultDoctor = {
-  firstName: "Rohith",
-  lastName: "Kumar",
-  email: "rohith@example.com",
-  phoneNumber: "+1-555-0123",
-  dateOfBirth: "1980-06-15",
-  gender: "Male",
-  address: "123 Clinic Street, Springfield",
-  specialisation: "General Medicine",
+const BASE_URL = "http://localhost:8081/api/doctors";
+
+export const getDoctorProfile = async () => {
+  // const token = localStorage.getItem("authToken");
+
+  const token = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwdXJhYm1vZGkxOTk1QGdtYWlsLmNvbSIsInJvbGUiOiJET0NUT1IiLCJpYXQiOjE3NjQ2OTg2OTAsImV4cCI6MTc2NDcwMDQ5MH0.GdrQ_4qzppbKY9xAO0pkUUsO2uzTdDwuHTAxIP7YpIU";
+  const res = await axios.get(`${BASE_URL}/profile`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  return res.data;
 };
 
-export const getDoctor = () => {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ...defaultDoctor };
-    return JSON.parse(raw);
-  } catch (err) {
-    console.error("Failed to read doctor profile", err);
-    return { ...defaultDoctor };
-  }
-};
+export const updateDoctorProfile = async (updates) => {
+  // const token = localStorage.getItem("authToken");
 
-export const updateDoctor = (updates) => {
-  try {
-    const current = getDoctor();
-    const merged = { ...current, ...updates };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-    // Dispatch a custom event so UI can react to profile updates
-    try {
-      window.dispatchEvent(new CustomEvent("doctor-profile-updated", { detail: merged }));
-    } catch (e) {
-      // ignore in non-browser environments
-    }
-    return merged;
-  } catch (err) {
-    console.error("Failed to save doctor profile", err);
-    throw err;
-  }
-};
+  const token = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwdXJhYm1vZGkxOTk1QGdtYWlsLmNvbSIsInJvbGUiOiJET0NUT1IiLCJpYXQiOjE3NjQ2OTg2OTAsImV4cCI6MTc2NDcwMDQ5MH0.GdrQ_4qzppbKY9xAO0pkUUsO2uzTdDwuHTAxIP7YpIU";
+  const res = await axios.patch(`${BASE_URL}/profile`, updates, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+  });
 
-export default { getDoctor, updateDoctor };
+  return res.data;
+};
