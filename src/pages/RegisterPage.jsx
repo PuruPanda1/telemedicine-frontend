@@ -26,7 +26,7 @@ export default function RegisterPage() {
         if(response.status === 200){
           // alert("Registration Success");
           console.log("Registration Success");
-          navigate("/patient/login");
+          navigate("/login");
         }
       }catch(error){
         console.error("Failed ", error);
