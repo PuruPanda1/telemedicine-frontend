@@ -15,7 +15,7 @@ export default function RegisterPage() {
     if (firstName && lastName && email && password) {
 
       try{
-        const response = await axios.post("http://localhost:8081/auth/register",{
+        const response = await axios.post("http://api-gateway-env.eba-xjwhnq7w.us-east-1.elasticbeanstalk.com/auth/register",{
           firstName,
           lastName,
           email,

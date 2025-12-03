@@ -25,7 +25,7 @@ export default function PatientProfile() {
     const fetchProfile = async () => {
       try {
         const token = localStorage.getItem("authToken");
-        const response = await axios.get("http://localhost:8081/api/patients/profile", {
+        const response = await axios.get("http://api-gateway-env.eba-xjwhnq7w.us-east-1.elasticbeanstalk.com/api/patients/profile", {
           headers: { Authorization: `Bearer ${token}` },
           withCredentials: true,
         });
@@ -49,7 +49,7 @@ export default function PatientProfile() {
   const handleSave = async () => {
     try {
       const token = localStorage.getItem("authToken");
-      await axios.patch("http://localhost:8081/api/patients/profile", profileData, {
+      await axios.patch("http://api-gateway-env.eba-xjwhnq7w.us-east-1.elasticbeanstalk.com/api/patients/profile", profileData, {
         headers: { Authorization: `Bearer ${token}` },
         withCredentials: true,
       });

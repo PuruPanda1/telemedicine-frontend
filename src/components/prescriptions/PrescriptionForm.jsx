@@ -60,7 +60,7 @@ const PrescriptionForm = ({ form, onChange, selectedAppointment, onSuccess }) =>
         },
       };
 
-      await axios.post("http://localhost:8081/api/records", payload, {
+      await axios.post("http://api-gateway-env.eba-xjwhnq7w.us-east-1.elasticbeanstalk.com/api/records", payload, {
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,     // 🔥 TOKEN ADDED HERE

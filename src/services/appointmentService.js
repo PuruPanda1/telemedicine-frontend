@@ -1,7 +1,7 @@
 // src/services/appointmentsService.js
 import axios from "axios";
 
-const BASE_URL = "http://localhost:8081/api/consultations";
+const BASE_URL = "http://api-gateway-env.eba-xjwhnq7w.us-east-1.elasticbeanstalk.com/api/consultations";
 
 export const getAppointments = async (doctorId, token) => {
   const response = await axios.get(`${BASE_URL}/doctor/appointments`, {

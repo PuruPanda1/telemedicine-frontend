@@ -26,7 +26,7 @@ const MedicalRecordsPage = () => {
             const doctorId = localStorage.getItem("doctorId");
 
             const response = await axios.get(
-                `http://localhost:8081/api/records/doctor`,
+                `http://api-gateway-env.eba-xjwhnq7w.us-east-1.elasticbeanstalk.com/api/records/doctor`,
                 {
                     params: { doctorId },
                     headers: {

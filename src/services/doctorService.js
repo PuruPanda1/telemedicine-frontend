@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE_URL = "http://localhost:8081/api/doctors";
+const BASE_URL = "http://api-gateway-env.eba-xjwhnq7w.us-east-1.elasticbeanstalk.com/api/doctors";
 
 export const getDoctorProfile = async () => {
   // const token = localStorage.getItem("authToken");

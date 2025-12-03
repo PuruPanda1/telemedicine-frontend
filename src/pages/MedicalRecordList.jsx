@@ -54,7 +54,7 @@ export default function MedicalRecordList() {
         const token = localStorage.getItem("authToken");
         const patientId = localStorage.getItem("patientId");
 
-        const response = await axios.get("http://localhost:8081/api/records", {
+        const response = await axios.get("http://api-gateway-env.eba-xjwhnq7w.us-east-1.elasticbeanstalk.com/api/records", {
           params: { patientId: Number(patientId) },
           headers: { Authorization: `Bearer ${token}` },
           withCredentials: true,

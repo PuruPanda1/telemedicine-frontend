@@ -13,7 +13,7 @@ export default function LoginPage() {
     if (email && password) {
 
       try{
-        const response = await axios.post("http://localhost:8081/auth/login",{
+        const response = await axios.post("http://api-gateway-env.eba-xjwhnq7w.us-east-1.elasticbeanstalk.com/auth/login",{
           email,
           password,
         });

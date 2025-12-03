@@ -12,7 +12,7 @@ export default function PatientAppointment() {
     const fetchDoctorList = async () => {
       try {
         const token = localStorage.getItem("authToken");
-        const response = await axios.get("http://localhost:8081/api/doctors", {
+        const response = await axios.get("http://api-gateway-env.eba-xjwhnq7w.us-east-1.elasticbeanstalk.com/api/doctors", {
           headers: { Authorization: `Bearer ${token}` },
           withCredentials: true,
         });
@@ -58,7 +58,7 @@ export default function PatientAppointment() {
       };
 
       const response = await axios.post(
-        "http://localhost:8081/api/consultations",
+        "http://api-gateway-env.eba-xjwhnq7w.us-east-1.elasticbeanstalk.com/api/consultations",
         requestBody,
         {
           headers: { Authorization: `Bearer ${token}` },
