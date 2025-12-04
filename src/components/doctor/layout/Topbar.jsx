@@ -17,7 +17,7 @@ import {
 } from "@chakra-ui/react";
 import DoctorProfileModal from "../common/DoctorProfileModal";
 import AccountSettingsModal from "../common/AccountSettingsModal";
-import { getDoctorProfile } from "../../services/doctorService";
+import { getDoctorProfile } from "../../../services/doctorService";
 import { useNavigate, useLocation } from "react-router-dom";
 
 const pageTitleMap = {

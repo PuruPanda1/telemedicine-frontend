@@ -13,7 +13,7 @@ import {
 import {
   getDoctorProfile,
   updateDoctorProfile,
-} from "../../services/doctorService";
+} from "../../../services/doctorService";
 
 const genders = ["Male", "Female", "Other", "UNKNOWN"];
 

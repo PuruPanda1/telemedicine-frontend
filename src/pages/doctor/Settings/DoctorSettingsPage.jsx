@@ -1,5 +1,5 @@
 import React from "react";
-import AccountSettingsForm from "../../components/settings/AccountSettingsForm";
+import AccountSettingsForm from "../../../components/doctor/settings/AccountSettingsForm";
 
 const DoctorSettingsPage = () => {
   return (

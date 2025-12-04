@@ -1,6 +1,6 @@
 import React from "react";
 import axios from "axios";
-import { EMERGENCY_LEVELS } from "../../utils/constants";
+import { EMERGENCY_LEVELS } from "../../../utils/constants";
 
 const PrescriptionForm = ({ form, onChange, selectedAppointment, onSuccess }) => {
 

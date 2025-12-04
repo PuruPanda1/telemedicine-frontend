@@ -1,15 +1,15 @@
 // src/pages/doctor/AppointmentsPage.jsx
 import React, { useMemo, useState } from "react";
-import AppointmentFilters from "../../components/appointments/AppointmentFilters";
-import AppointmentTable from "../../components/appointments/AppointmentTable";
-import LoadingState from "../../components/common/LoadingState";
-import ErrorState from "../../components/common/ErrorState";
-import BaseModal from "../../components/common/BaseModal";
-import PrescriptionForm from "../../components/prescriptions/PrescriptionForm";
-import ConfirmDialog from "../../components/common/ConfirmDialog";
-import { useAppointments } from "../../hooks/useAppointments";
+import AppointmentFilters from "../../../components/doctor/appointments/AppointmentFilters";
+import AppointmentTable from "../../../components/doctor/appointments/AppointmentTable";
+import LoadingState from "../../../components/doctor/common/LoadingState";
+import ErrorState from "../../../components/doctor/common/ErrorState";
+import BaseModal from "../../../components/doctor/common/BaseModal";
+import PrescriptionForm from "../../../components/doctor/prescriptions/PrescriptionForm";
+import ConfirmDialog from "../../../components/doctor/common/ConfirmDialog";
+import { useAppointments } from "../../../hooks/useAppointments";
 import { Button, useToast } from "@chakra-ui/react";
-import { createPrescriptionRecord } from "../../services/medicalRecordService";
+import { createPrescriptionRecord } from "../../../services/medicalRecordService";
 
 const AppointmentsPage = () => {
   const toast = useToast();

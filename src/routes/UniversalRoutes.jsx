@@ -1,20 +1,20 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import PatientDashboard from "../pages/PatientDashboard";
-import PatientProfile from "../pages/PatientProfile";
-import UploadHealthData from "../pages/UploadHealthData";
-import PatientAppointment from "../pages/PatientAppointment";
-import AppointmentStatus from "../pages/Appointments";
-import MedicalRecordList from "../pages/MedicalRecordList";
-import MedicalRecord from "../pages/MedicalRecord";
-import DashboardHome from "../pages/Dashboard/DashboardHome";
-import AppointmentsPage from "../pages/Appointments/AppointmentsPage";
-import MedicalRecordsPage from "../pages/MedicalRecords/MedicalRecordsPage";
-import PrescriptionsPage from "../pages/Prescriptions/PrescriptionsPage";
-import DoctorSettingsPage from "../pages/Settings/DoctorSettingsPage";
-import LoginPage from "../pages/LoginPage";
-import RegisterPage from "../pages/RegisterPage";
+import PatientDashboard from "../pages/patient/PatientDashboard";
+import PatientProfile from "../pages/patient/PatientProfile";
+import UploadHealthData from "../pages/patient/UploadHealthData";
+import PatientAppointment from "../pages/patient/PatientAppointment";
+import AppointmentStatus from "../pages/patient/Appointments";
+import MedicalRecordList from "../pages/patient/MedicalRecordList";
+import MedicalRecord from "../pages/patient/MedicalRecord";
+import DashboardHome from "../pages/doctor/Dashboard/DashboardHome";
+import AppointmentsPage from "../pages/doctor/Appointments/AppointmentsPage";
+import MedicalRecordsPage from "../pages/doctor/MedicalRecords/MedicalRecordsPage";
+import PrescriptionsPage from "../pages/doctor/Prescriptions/PrescriptionsPage";
+import DoctorSettingsPage from "../pages/doctor/Settings/DoctorSettingsPage";
+import LoginPage from "../pages/auth/LoginPage";
+import RegisterPage from "../pages/auth/RegisterPage";
 import ProtectedRoute from "../shared/ProtectedRoute";
-import PatientLayout from "../components/PatientLayout";
+import PatientLayout from "../components/patient/PatientLayout";
 import DoctorLayout from "../layouts/DoctorLayout";
 
 // Shared login + register

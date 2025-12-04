@@ -1,9 +1,8 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { useLocation } from "react-router-dom";
-import LoadingState from "../../components/common/LoadingState";
-import ErrorState from "../../components/common/ErrorState";
-import LevelTag from "../../components/common/Tag";
-import BaseModal from "../../components/common/BaseModal";
+import LoadingState from "../../../components/doctor/common/LoadingState";
+import ErrorState from "../../../components/doctor/common/ErrorState";
+import BaseModal from "../../../components/doctor/common/BaseModal";
 import { Button } from "@chakra-ui/react";
 import axios from "axios";
 

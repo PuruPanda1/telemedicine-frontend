@@ -1,7 +1,7 @@
 import React from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import Sidebar from "../components/layout/Sidebar";
-import Topbar from "../components/layout/Topbar";
+import Sidebar from "../components/doctor/layout/Sidebar";
+import Topbar from "../components/doctor/layout/Topbar";
 
 const DoctorLayout = () => {
   const location = useLocation();

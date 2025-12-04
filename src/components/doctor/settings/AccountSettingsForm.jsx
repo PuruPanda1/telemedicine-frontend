@@ -10,8 +10,8 @@ import {
   useToast,
 } from "@chakra-ui/react";
 
-import { getDoctorProfile, updateDoctorProfile } from "../../services/doctorService";
-import { getNotificationPrefs, setNotificationPrefs } from "../../services/accountService";
+import { getDoctorProfile, updateDoctorProfile } from "../../../services/doctorService";
+import { getNotificationPrefs, setNotificationPrefs } from "../../../services/accountService";
 
 const genders = ["Male", "Female", "Other", "UNKNOWN"];
 

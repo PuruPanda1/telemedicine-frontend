@@ -1,5 +1,5 @@
 import React from "react";
-import { APPOINTMENT_STATUS, EMERGENCY_LEVELS } from "../../utils/constants";
+import { APPOINTMENT_STATUS, EMERGENCY_LEVELS } from "../../../utils/constants";
 
 const AppointmentFilters = ({ filters, onChange }) => {
   const handleChange = (e) => {

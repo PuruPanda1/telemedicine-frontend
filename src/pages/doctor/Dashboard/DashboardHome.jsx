@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FiUser, FiAlertCircle, FiClock, FiBell } from "react-icons/fi";
-import StatsCard from "../../components/dashboard/StatsCard";
-import OverviewCharts from "../../components/dashboard/OverviewCharts";
-import { mockStats, mockNotifications, mockAppointments } from "../../utils/mockData";
+import StatsCard from "../../../components/doctor/dashboard/StatsCard";
+import OverviewCharts from "../../../components/doctor/dashboard/OverviewCharts";
+import { mockStats, mockNotifications, mockAppointments } from "../../../utils/mockData";
 
 const DashboardHome = () => {
   const navigate = useNavigate();
